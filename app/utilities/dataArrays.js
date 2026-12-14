@@ -8,7 +8,7 @@ export const homeCards = [
   {
     title: "Warm in the cold",
     description: "Sweaters, jackets and thermals for chilly mornings.",
-    image: "/weather/cold.svg",
+    image: "/weather/winterPage.webp",
     link: { label: "Shop warm layers", path: "/orders/create-order" },
   },
   {
