@@ -2,7 +2,6 @@
 
 import Form from "../components/Form";
 import { postRequest } from "../utilities/httphelper";
-import { useRouter } from "next/router";
 
 const fields =  [
   { id: "name", label: "Full Name", type: "text", name: "name", placeholder: "Enter your full name", required: true },
@@ -15,14 +14,11 @@ const fields =  [
   { id: "state", label: "State", type: "text", name: "state", placeholder: "Enter your state", required: true },
   { id: "postal", label: "Postal Code", type: "text", name: "postalCode", placeholder: "Enter your postal code", required: true },
 ];
-const signUp = async(data,url)=>{
-   await postRequest(url, data)
-   return window.location.href = "/login"
-   
-
-
-
-}
+// show the backend's message ("check your email to verify") instead of jumping to login
+const signUp = async (data, url) => {
+  const res = await postRequest(url, data);
+  return { message: `${res?.message || "Registered."} You can log in after verifying your email.` };
+};
  
 export default function RegistrationPage() {
 
@@ -37,7 +33,7 @@ export default function RegistrationPage() {
           url="/user/register"
           atSubmit={signUp}
           submitLabel="Sign Up"
-          
+          links={[{ label: "Already have an account? Log in", href: "/login" }]}
         />
       </section>
     </main>

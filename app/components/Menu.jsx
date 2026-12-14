@@ -8,6 +8,7 @@ const Menu = ({ items = [] }) => {
     if (item.label === "Logout") {
       if (typeof window !== "undefined") {
         localStorage.removeItem("authorization");
+        localStorage.removeItem("access_token");
       }
       router.push("/login");
       return;

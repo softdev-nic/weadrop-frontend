@@ -11,7 +11,10 @@ const toLabel = (key) =>
     .replace(/[_-]+/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
 
-const HIDDEN_KEYS = ["password", "token", "__v"];
+const HIDDEN_KEYS = [
+  "password", "token", "__v",
+  "verificationToken", "verificationTokenExpiry", "resetPasswordToken", "resetPasswordExpiry",
+];
 
 const Dashboard = () => {
   const router = useRouter();
@@ -33,6 +36,7 @@ const Dashboard = () => {
       } catch (err) {
         if (err.response?.status === 401) {
           localStorage.removeItem("authorization");
+          localStorage.removeItem("access_token");
           router.replace("/login");
           return;
         }
@@ -47,6 +51,7 @@ const Dashboard = () => {
 
   const logout = () => {
     localStorage.removeItem("authorization");
+    localStorage.removeItem("access_token");
     router.replace("/login");
   };
 

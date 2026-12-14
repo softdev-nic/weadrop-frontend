@@ -1,6 +1,7 @@
  "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import Form from "../../components/Form";
 import { postRequest } from "../../utilities/httphelper";
 
@@ -29,13 +30,25 @@ const fields = [
   { id: "postal", label: "Postal Code", type: "text", name: "postalCode", placeholder: "Enter postal code", required: true },
 ];
 
-const registerOrganization = async (data, url) => {
-  const res = await postRequest(url, data);
-  window.location.href = "/dashboard";
-  return res;
-};
-
 const OrgRegister = () => {
+  const router = useRouter();
+
+  // the backend links the organization to the logged-in user, so a login is required
+  React.useEffect(() => {
+    if (!localStorage.getItem("authorization")) router.replace("/login");
+  }, [router]);
+
+  const registerOrganization = async (data, url) => {
+    try {
+      const res = await postRequest(url, data);
+      router.push("/organization/login");
+      return res;
+    } catch (err) {
+      if (err.response?.status === 401) router.replace("/login");
+      throw err;
+    }
+  };
+
   return (
     <main className="container flex min-h-screen w-full items-center justify-center bg-white px-4 py-8 sm:px-6 lg:px-8">
       <section className="w-full max-w-lg">
