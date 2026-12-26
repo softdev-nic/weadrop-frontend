@@ -28,6 +28,9 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+    icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+  },
 
   robots: {
     index: true,
